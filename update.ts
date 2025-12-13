@@ -7,7 +7,7 @@ async (dir: string) => {
         const hashBuffer = await crypto.subtle.digest("sha-256", data)
         const hash = new Uint8Array(hashBuffer).toHex()
 
-        Deno.rename(dir+file.name, dir+hash.slice(0, 7))
+        Deno.rename(dir+file.name, dir+hash.slice(0, 8))
 
         res.set(hash, file.name)
     }
